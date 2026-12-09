@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailwind CSS Font Size Example</title>
+    <!-- Tailwind CSS CDN (v4) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="p-8 space-y-4 bg-gray-50 text-gray-900">
+    <div class="p-6 bg-white rounded-lg shadow space-y-4">
+      <p class="text-xs">text-xs (0.75rem / 12px) - Extra small text</p>
+      <p class="text-sm">text-sm (0.875rem / 14px) - Small text</p>
+      <p class="text-base">text-base (1rem / 16px) - Default body text</p>
+      <p class="text-lg">text-lg (1.125rem / 18px) - Large text</p>
+      <p class="text-xl">text-xl (1.25rem / 20px) - Extra large text</p>
+      <p class="text-2xl">text-2xl (1.5rem / 24px) - Heading size</p>
+      <p class="text-3xl">text-3xl (1.875rem / 30px) - Section title</p>
+      <p class="text-4xl">text-4xl (2.25rem / 36px) - Page title</p>
+      <p class="text-5xl">text-5xl (3rem / 48px) - Hero headline</p>
+    </div>
+
+    <!-- Responsive font size example -->
+    <div class="p-6 bg-white rounded-lg shadow">
+      <h2 class="text-xl md:text-3xl lg:text-5xl font-bold">
+        Responsive Heading (scales up on larger screens)
+      </h2>
+    </div>
+  </body>
+</html>

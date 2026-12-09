@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailwind CSS Font Weight & Style Example</title>
+    <!-- Tailwind CSS CDN (v4) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="p-8 space-y-6 bg-gray-50 text-gray-900">
+    <!-- Font Weight Examples -->
+    <div class="p-6 bg-white rounded-lg shadow space-y-3 text-lg">
+      <h2 class="text-sm uppercase tracking-wider text-gray-400 mb-2">
+        Font Weights
+      </h2>
+      <p class="font-thin">font-thin (100) - Ultra light text</p>
+      <p class="font-extralight">font-extralight (200) - Extra light text</p>
+      <p class="font-light">font-light (300) - Light text</p>
+      <p class="font-normal">font-normal (400) - Regular body text</p>
+      <p class="font-medium">font-medium (500) - Medium emphasis text</p>
+      <p class="font-semibold">font-semibold (600) - Semi-bold subheading</p>
+      <p class="font-bold">font-bold (700) - Bold heading or strong text</p>
+      <p class="font-extrabold">
+        font-extrabold (800) - Extra bold display text
+      </p>
+      <p class="font-black">font-black (900) - Heaviest black display text</p>
+    </div>
+
+    <!-- Font Style Examples -->
+    <div class="p-6 bg-white rounded-lg shadow space-y-3 text-lg">
+      <h2 class="text-sm uppercase tracking-wider text-gray-400 mb-2">
+        Font Styles
+      </h2>
+      <p class="italic">italic - Slanted italic text for quotes or emphasis</p>
+      <p class="not-italic">
+        not-italic - Resets italic text back to normal upright style
+      </p>
+      <p class="italic md:not-italic">
+        italic md:not-italic - Italic on mobile, upright on medium+ screens
+      </p>
+    </div>
+  </body>
+</html>

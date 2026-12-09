@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore web development services, pricing plans, and the latest stories from Syed Code."
+    />
+    <title>Syed Code | Web Development</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #1f2937;
+        background: #fff;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        --green: #22c55e;
+        --indigo: #6366f1;
+        --muted: #6b7280;
+        --surface: #f3f4f6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        line-height: 1.6;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .container {
+        width: min(1120px, calc(100% - 40px));
+        margin-inline: auto;
+      }
+
+      .site-header {
+        position: relative;
+        z-index: 1;
+        background: #bbf7d0;
+      }
+
+      .navigation {
+        display: flex;
+        min-height: 80px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand-image {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .nav-links,
+      .mobile-links {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 28px;
+      }
+
+      .nav-links a,
+      .mobile-links a {
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 160ms ease;
+      }
+
+      .nav-links a:hover,
+      .mobile-links a:hover {
+        color: #15803d;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 999px;
+        padding: 9px 24px;
+        background: var(--indigo);
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          background-color 160ms ease,
+          transform 160ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-1px);
+        background: #4f46e5;
+      }
+
+      .button-green {
+        background: var(--green);
+      }
+
+      .button-green:hover {
+        background: #16a34a;
+      }
+
+      .menu-toggle {
+        display: none;
+        border: 0;
+        border-radius: 999px;
+        padding: 10px 14px;
+        background: var(--green);
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .menu-toggle svg {
+        display: block;
+        width: 24px;
+        height: 24px;
+      }
+
+      .mobile-links {
+        display: none;
+        padding: 0 20px 20px;
+        text-align: center;
+      }
+
+      .mobile-links.is-open {
+        display: grid;
+        justify-items: center;
+        gap: 16px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 48px;
+        padding-block: 64px;
+      }
+
+      .hero-copy {
+        text-align: center;
+      }
+
+      .hero-copy p {
+        max-width: 540px;
+        margin: 0 auto;
+      }
+
+      .hero-copy .button {
+        margin-top: 24px;
+      }
+
+      .hero-image {
+        width: min(100%, 520px);
+        margin-inline: auto;
+      }
+
+      .services {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+        padding-block: 30px 64px;
+        text-align: center;
+      }
+
+      .service-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .service-card h2 {
+        margin: 0 0 12px;
+        font-size: 1.5rem;
+        font-weight: 500;
+      }
+
+      .service-card img {
+        width: 160px;
+        height: 160px;
+        object-fit: contain;
+      }
+
+      .service-card p {
+        margin: 12px 0 0;
+      }
+
+      .pricing {
+        padding-block: 48px 56px;
+      }
+
+      .section-heading {
+        margin-bottom: 36px;
+        text-align: center;
+      }
+
+      .section-heading h2 {
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 2.75rem);
+      }
+
+      .section-heading p {
+        margin: 8px 0 0;
+        color: var(--muted);
+      }
+
+      .section-heading .eyebrow {
+        color: #16a34a;
+        font-size: 1.15rem;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 24px;
+      }
+
+      .plan {
+        display: flex;
+        flex-direction: column;
+        border: 2px solid transparent;
+        border-radius: 18px;
+        padding: 28px 24px;
+        background: var(--surface);
+        transition:
+          transform 200ms ease,
+          box-shadow 200ms ease;
+      }
+
+      .plan:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 30px rgb(15 23 42 / 12%);
+      }
+
+      .plan-featured {
+        border-color: var(--indigo);
+        border-style: dashed;
+      }
+
+      .plan-price {
+        margin: 0;
+        font-size: 3rem;
+        line-height: 1.2;
+        text-align: center;
+      }
+
+      .plan h3 {
+        margin: 8px 0 0;
+        color: #16a34a;
+        font-size: 1.4rem;
+        text-align: center;
+      }
+
+      .plan-description {
+        min-height: 52px;
+        margin: 8px 0 16px;
+        text-align: center;
+      }
+
+      .features {
+        display: grid;
+        gap: 12px;
+        margin: 0 0 24px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .features li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .feature-check {
+        position: relative;
+        flex: 0 0 22px;
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        background: var(--indigo);
+      }
+
+      .feature-check::after {
+        position: absolute;
+        top: 4px;
+        left: 7px;
+        width: 6px;
+        height: 10px;
+        border: solid #fff;
+        border-width: 0 2px 2px 0;
+        content: "";
+        transform: rotate(45deg);
+      }
+
+      .feature-missing {
+        background: #ef4444;
+      }
+
+      .plan .button {
+        align-self: center;
+        margin-top: auto;
+      }
+
+      .stories {
+        padding-block: 56px 24px;
+      }
+
+      .stories .section-heading h2 {
+        font-size: clamp(2rem, 5vw, 3rem);
+      }
+
+      .story-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .story-card {
+        overflow: hidden;
+        border-radius: 18px;
+        padding: 16px;
+        background: var(--surface);
+        text-align: center;
+        transition: box-shadow 180ms ease;
+      }
+
+      .story-card:hover {
+        box-shadow: 0 16px 30px rgb(15 23 42 / 12%);
+      }
+
+      .story-card img {
+        width: 100%;
+        height: 220px;
+        border-radius: 12px;
+        object-fit: cover;
+      }
+
+      .story-card h3 {
+        margin: 16px 0 4px;
+        color: var(--indigo);
+        font-size: 1.4rem;
+      }
+
+      .story-card p {
+        margin: 0 0 12px;
+      }
+
+      .story-card a {
+        color: #4f46e5;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .site-footer {
+        margin-top: 80px;
+        padding-block: 56px;
+        background: #e5e7eb;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: 1fr 2fr 1fr;
+        align-items: start;
+        gap: 32px;
+      }
+
+      .footer-brand {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+
+      .footer-links {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .footer-links h2 {
+        margin: 0 0 12px;
+        font-size: 1.15rem;
+      }
+
+      .footer-links ul {
+        display: grid;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .footer-links a {
+        text-decoration: none;
+      }
+
+      .footer-links a:hover {
+        text-decoration: underline;
+      }
+
+      .social-links {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+      }
+
+      .social-links a {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        border-radius: 50%;
+        background: #fff;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      @media (max-width: 760px) {
+        .container {
+          width: min(100% - 32px, 560px);
+        }
+
+        .navigation > .nav-links,
+        .navigation > .button {
+          display: none;
+        }
+
+        .menu-toggle {
+          display: inline-flex;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 28px;
+          padding-block: 44px;
+        }
+
+        .services,
+        .plans,
+        .story-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .services {
+          gap: 40px;
+          padding-bottom: 48px;
+        }
+
+        .plan {
+          width: min(100%, 420px);
+          margin-inline: auto;
+        }
+
+        .footer-content {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-links {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .social-links {
+          justify-content: flex-start;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navigation container" aria-label="Main navigation">
+        <a href="#home" aria-label="Syed Code home">
+          <img
+            class="brand-image"
+            src="https://picsum.photos/200"
+            alt="Syed Code"
+            width="56"
+            height="56"
+          />
+        </a>
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#stories">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a class="button button-green" href="#pricing">Sign Up</a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M4 6h16M4 12h16M4 18h16"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </nav>
+      <ul class="mobile-links" id="mobile-menu">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#stories">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="button button-green" href="#pricing">Sign Up</a></li>
+      </ul>
+    </header>
+
+    <main>
+      <section class="hero container" id="home" aria-label="Introduction">
+        <div class="hero-copy">
+          <p>
+            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita
+            quod voluptates cumque, in quibusdam distinctio nostrum voluptas.
+            Nisi, magni voluptate!
+          </p>
+          <a class="button" href="#services">Get Started</a>
+        </div>
+        <img
+          class="hero-image"
+          src="landing-page/src/assets/hero.png"
+          alt="Web design and development illustration"
+          width="520"
+          height="400"
+        />
+      </section>
+
+      <section class="services container" id="services" aria-label="Services">
+        <article class="service-card">
+          <h2>Web Developer</h2>
+          <img
+            src="landing-page/src/assets/Web.svg"
+            alt="Web development"
+            width="160"
+            height="160"
+          />
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Unde sint
+            illo omnis veniam numquam soluta impedit ipsum laboriosam
+            voluptatem nemo!
+          </p>
+        </article>
+        <article class="service-card">
+          <h2>Frontend Developer</h2>
+          <img
+            src="landing-page/src/assets/Frontend.svg"
+            alt="Frontend development"
+            width="160"
+            height="160"
+          />
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Unde sint
+            illo omnis veniam numquam soluta impedit ipsum laboriosam
+            voluptatem nemo!
+          </p>
+        </article>
+        <article class="service-card">
+          <h2>Backend Developer</h2>
+          <img
+            src="landing-page/src/assets/Backend.svg"
+            alt="Backend development"
+            width="160"
+            height="160"
+          />
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Unde sint
+            illo omnis veniam numquam soluta impedit ipsum laboriosam
+            voluptatem nemo!
+          </p>
+        </article>
+      </section>
+
+      <section class="pricing container" id="pricing">
+        <header class="section-heading">
+          <p class="eyebrow">Pricing</p>
+          <h2>Plans for every business</h2>
+          <p>Choose a package that works for you.</p>
+        </header>
+        <div class="plans">
+          <article class="plan">
+            <p class="plan-price">$9</p>
+            <h3>Basic</h3>
+            <p class="plan-description">All the basic features are included.</p>
+            <ul class="features">
+              <li><span class="feature-check" aria-hidden="true"></span>Core Business System</li>
+              <li><span class="feature-check" aria-hidden="true"></span>Core Business System</li>
+              <li><span class="feature-check" aria-hidden="true"></span>Core Business System</li>
+              <li><span class="feature-check feature-missing" aria-hidden="true"></span>Dual Infrastructure</li>
+              <li><span class="feature-check feature-missing" aria-hidden="true"></span>Customized Features</li>
+            </ul>
+            <a class="button" href="#contact">Get Started</a>
+          </article>
+          <article class="plan plan-featured">
+            <p class="plan-price">$99</p>
+            <h3>Business</h3>
+            <p class="plan-description">All the basic business features are included.</p>
+            <ul class="features">
+              <li><span class="feature-check" aria-hidden="true"></span>Core Business System</li>
+              <li><span class="feature-check" aria-hidden="true"></span>Core Business System</li>
+              <li><span class="feature-check" aria-hidden="true"></span>Core Business System</li>
+              <li><span class="feature-check" aria-hidden="true"></span>Dual Infrastructure</li>
+              <li><span class="feature-check feature-missing" aria-hidden="true"></span>Customized Features</li>
+            </ul>
+            <a class="button" href="#contact">Get Started</a>
+          </article>
+          <article class="plan">
+            <p class="plan-price">$199</p>
+            <h3>Advanced</h3>
+            <p class="plan-description">All the advanced features are included.</p>
+            <ul class="features">
+              <li><span class="feature-check" aria-hidden="true"></span>Core Business System</li>
+              <li><span class="feature-check" aria-hidden="true"></span>Core Business System</li>
+              <li><span class="feature-check" aria-hidden="true"></span>Core Business System</li>
+              <li><span class="feature-check" aria-hidden="true"></span>Dual Infrastructure</li>
+              <li><span class="feature-check" aria-hidden="true"></span>Customized Features</li>
+            </ul>
+            <a class="button" href="#contact">Get Started</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="stories container" id="stories">
+        <header class="section-heading">
+          <p class="eyebrow">Recent Updates</p>
+          <h2>Featured Stories</h2>
+        </header>
+        <div class="story-grid">
+          <article class="story-card">
+            <img src="https://picsum.photos/600/400?random=1" alt="A view representing search performance" width="600" height="400" loading="lazy" />
+            <h3>Google Rankings</h3>
+            <p>Make it connect with every client worldwide.</p>
+            <a href="#contact">Read More</a>
+          </article>
+          <article class="story-card">
+            <img src="https://picsum.photos/600/400?random=2" alt="A view representing business communication" width="600" height="400" loading="lazy" />
+            <h3>Communication</h3>
+            <p>Better communication for your business.</p>
+            <a href="#contact">Read More</a>
+          </article>
+          <article class="story-card">
+            <img src="https://picsum.photos/600/400?random=3" alt="A view representing remote work" width="600" height="400" loading="lazy" />
+            <h3>Remote Working</h3>
+            <p>Reliable remote connectivity for your team.</p>
+            <a href="#contact">Read More</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="footer-content container">
+        <p class="footer-brand">Syed Code</p>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <div>
+            <h2>Explore</h2>
+            <ul>
+              <li><a href="#services">Products</a></li>
+              <li><a href="#stories">About</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Services</h2>
+            <ul>
+              <li><a href="#services">Web development</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Contact</h2>
+            <ul>
+              <li><a href="mailto:hello@syedcode.example">Email us</a></li>
+              <li><a href="#home">Back to top</a></li>
+            </ul>
+          </div>
+        </nav>
+        <div class="social-links" aria-label="Social links">
+          <a href="#contact" aria-label="Facebook">f</a>
+          <a href="#contact" aria-label="Twitter">X</a>
+          <a href="#contact" aria-label="Instagram">ig</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const menuButton = document.querySelector(".menu-toggle");
+      const mobileMenu = document.querySelector("#mobile-menu");
+
+      menuButton.addEventListener("click", () => {
+        const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!isOpen));
+        menuButton.setAttribute(
+          "aria-label",
+          isOpen ? "Open navigation menu" : "Close navigation menu",
+        );
+        mobileMenu.classList.toggle("is-open", !isOpen);
+      });
+
+      mobileMenu.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+          mobileMenu.classList.remove("is-open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Open navigation menu");
+        }
+      });
+    </script>
+  </body>
+</html>

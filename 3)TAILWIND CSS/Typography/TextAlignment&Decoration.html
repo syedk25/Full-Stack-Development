@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tailwind CSS Text Alignment, Colors & Decorations</title>
+  <!-- Tailwind CSS Browser CDN (v4) -->
+ <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+ </head>
+<body class="p-8 space-y-6 bg-gray-50 text-gray-900">
+
+  <!-- 1. Text Alignment Examples -->
+  <div class="p-6 bg-white rounded-lg shadow space-y-4">
+    <h2 class="text-sm uppercase tracking-wider text-gray-400">Text Alignment</h2>
+
+    <p class="text-left bg-gray-100 p-3 rounded">
+      <strong>text-left:</strong> Aligns text to the left edge (default).
+    </p>
+    <p class="text-center bg-gray-100 p-3 rounded">
+      <strong>text-center:</strong> Centers text horizontally inside its container.
+    </p>
+    <p class="text-right bg-gray-100 p-3 rounded">
+      <strong>text-right:</strong> Aligns text to the right edge.
+    </p>
+    <p class="text-justify bg-gray-100 p-3 rounded max-w-md">
+      <strong>text-justify:</strong> Stretches lines so both the left and right edges align neatly across the paragraph container.
+    </p>
+  </div>
+
+
+  <!-- 2. Text Decorations & Transforms -->
+  <div class="p-6 bg-white rounded-lg shadow space-y-3 text-lg">
+    <h2 class="text-sm uppercase tracking-wider text-gray-400 mb-2">Decorations & Transforms</h2>
+
+    <p class="underline">underline - Standard underlined text</p>
+    <p class="underline decoration-wavy decoration-pink-500 underline-offset-4">
+      underline decoration-wavy decoration-pink-500 underline-offset-4 - Styled underline
+    </p>
+    <p class="line-through text-gray-400">line-through - Strikethrough text (e.g., old price $99)</p>
+    <p class="overline">overline - Line drawn above the text</p>
+    <a href="#" class="no-underline text-blue-600 hover:underline">
+      no-underline hover:underline - Link underlined only on hover
+    </a>
+
+    <div class="pt-2 border-t border-gray-100 space-y-2">
+      <p class="uppercase">uppercase - transforms all letters to capitals</p>
+      <p class="lowercase">LOWERCASE - TRANSFORMS ALL LETTERS TO LOWERCASE</p>
+      <p class="capitalize">capitalize - capitalizes the first letter of each word</p>
+    </div>
+  </div>
+
+</body>
+</html>

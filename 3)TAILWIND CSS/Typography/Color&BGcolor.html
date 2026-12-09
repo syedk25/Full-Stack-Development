@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tailwind CSS Text & Background Colors Example</title>
+  <!-- Tailwind CSS Browser CDN (v4) -->
+   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body class="p-8 space-y-6 bg-gray-100 text-gray-900">
+
+  <!-- 1. Solid Background & Text Color Pairs -->
+  <div class="p-6 bg-white rounded-lg shadow space-y-4">
+    <h2 class="text-sm uppercase tracking-wider text-gray-400">Text & Background Colors</h2>
+
+    <div class="p-4 rounded bg-blue-600 text-white">
+      <strong>bg-blue-600 text-white:</strong> Solid blue background with white text
+    </div>
+
+    <div class="p-4 rounded bg-emerald-100 text-emerald-800">
+      <strong>bg-emerald-100 text-emerald-800:</strong> Soft green alert box with dark green text
+    </div>
+
+    <div class="p-4 rounded bg-amber-100 text-amber-900">
+      <strong>bg-amber-100 text-amber-900:</strong> Soft yellow warning banner with dark amber text
+    </div>
+
+    <div class="p-4 rounded bg-red-600 text-white">
+      <strong>bg-red-600 text-white:</strong> High-contrast red error banner
+    </div>
+
+    <div class="p-4 rounded bg-slate-900 text-slate-100">
+      <strong>bg-slate-900 text-slate-100:</strong> Dark mode card with light gray text
+    </div>
+  </div>
+
+  <!-- 2. Opacity, Hover States & Gradients -->
+  <div class="p-6 bg-white rounded-lg shadow space-y-4">
+    <h2 class="text-sm uppercase tracking-wider text-gray-400">Opacity, Hover & Gradients</h2>
+
+    <!-- Background with Opacity -->
+    <div class="p-4 rounded bg-indigo-600/15 text-indigo-700 font-medium">
+      bg-indigo-600/15 text-indigo-700 - 15% transparent indigo background
+    </div>
+
+    <!-- Interactive Button with Hover Color -->
+    <button class="px-5 py-2.5 rounded-lg bg-purple-600 text-white font-semibold hover:bg-purple-700 transition">
+      Hover me (bg-purple-600 hover:bg-purple-700)
+    </button>
+
+    <!-- Gradient Background -->
+    <div class="p-4 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold">
+      bg-gradient-to-r from-cyan-500 to-blue-600 - Smooth horizontal color gradient
+    </div>
+  </div>
+
+</body>
+</html>

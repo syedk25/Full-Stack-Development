@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>List & Table</title>
+  </head>
+  <body>
+    <!-- ordered list (1,2,3 will appear) -->
+    <ol>
+      <li>one</li>
+      <li>two</li>
+      <li>three</li>
+    </ol>
+
+    <!-- unordered list (number not appear) -->
+    <ul>
+      <li>one</li>
+      <li>two</li>
+      <li>three</li>
+    </ul>
+
+    <br />
+    <hr />
+    <br />
+    <!-- table -->
+    <table border="1">
+      <caption>
+        table
+      </caption>
+      <!-- table row 1 -->
+      <tr>
+        <!-- table head -->
+        <th>no</th>
+        <th>name</th>
+      </tr>
+      <!-- row 2 -->
+      <tr>
+        <!-- table column -->
+        <td>1</td>
+        <td>one</td>
+      </tr>
+      <!-- row 3 -->
+      <tr>
+        <td>2</td>
+        <td>two</td>
+      </tr>
+    </table>
+    <br />
+    <hr />
+
+    <!-- merge rows and columns -->
+    <h1>merge columns using "colspan=2" inside the column cell</h1>
+    <table border="1">
+      <tr>
+        <th>no</th>
+        <th>name</th>
+        <th>mark</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>one</td>
+        <td>99</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>two</td>
+        <td>88</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>three</td>
+        <td>77</td>
+      </tr>
+      <tr>
+        <!-- merge columns -->
+        <td colspan="2">total</td>
+        <td>264</td>
+      </tr>
+    </table>
+    <h1>merge rows using "rowspan=3" inside the column cell</h1>
+    <table border="1">
+      <tr>
+        <th>no</th>
+        <th>name</th>
+        <th  >mark</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>one</td>
+        <td rowspan="3">100</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>two</td> 
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>three</td> 
+      </tr>
+    </table>
+  </body>
+</html>

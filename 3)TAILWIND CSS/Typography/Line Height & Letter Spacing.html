@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tailwind CSS Line Height & Letter Spacing Example</title>
+  <!-- Tailwind CSS Browser CDN (v4) -->
+ <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+ 
+</head>
+<body class="p-8 space-y-6 bg-gray-50 text-gray-900">
+
+  <!-- Line Height (leading-*) Examples -->
+  <div class="p-6 bg-white rounded-lg shadow space-y-6">
+    <h2 class="text-sm uppercase tracking-wider text-gray-400">Line Height (leading-*)</h2>
+
+    <div>
+      <span class="text-xs font-mono text-gray-500">leading-none (1)</span>
+      <p class="leading-none bg-gray-100 p-2 mt-1 max-w-md">
+        Tightly stacked lines with no extra vertical space between them. Best for short multi-line display headings.
+      </p>
+    </div>
+
+    <div>
+      <span class="text-xs font-mono text-gray-500">leading-snug (1.375)</span>
+      <p class="leading-snug bg-gray-100 p-2 mt-1 max-w-md">
+        Slightly compact line spacing that works well for subheadings, cards, and UI summaries.
+      </p>
+    </div>
+
+    <div>
+      <span class="text-xs font-mono text-gray-500">leading-normal (1.5)</span>
+      <p class="leading-normal bg-gray-100 p-2 mt-1 max-w-md">
+        Standard line height for everyday interface copy and short paragraphs across web pages.
+      </p>
+    </div>
+
+    <div>
+      <span class="text-xs font-mono text-gray-500">leading-relaxed (1.625)</span>
+      <p class="leading-relaxed bg-gray-100 p-2 mt-1 max-w-md">
+        Extra breathing room between lines to make longer articles and blog posts comfortable to read.
+      </p>
+    </div>
+
+    <div>
+      <span class="text-xs font-mono text-gray-500">leading-loose (2)</span>
+      <p class="leading-loose bg-gray-100 p-2 mt-1 max-w-md">
+        Double-spaced lines with generous vertical gaps for open, airy layouts or annotations.
+      </p>
+    </div>
+  </div>
+
+  <!-- Letter Spacing (tracking-*) Examples -->
+  <div class="p-6 bg-white rounded-lg shadow space-y-4 text-lg">
+    <h2 class="text-sm uppercase tracking-wider text-gray-400">Letter Spacing (tracking-*)</h2>
+
+    <p class="tracking-tighter">tracking-tighter (-0.05em) - Very tight character spacing</p>
+    <p class="tracking-tight">tracking-tight (-0.025em) - Slightly tight (great for large headings)</p>
+    <p class="tracking-normal">tracking-normal (0em) - Default character spacing</p>
+    <p class="tracking-wide">tracking-wide (0.025em) - Slightly spaced out characters</p>
+    <p class="tracking-wider">tracking-wider (0.05em) - Wider spacing for badges or labels</p>
+    <p class="tracking-widest uppercase text-sm font-semibold">tracking-widest (0.1em) - Extra wide uppercase label</p>
+  </div>
+
+</body>
+</html>
