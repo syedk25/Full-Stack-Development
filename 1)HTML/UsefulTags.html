@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Useful HTML Form Tags</title>
+  </head>
+  <body>
+    <header>
+      <h1>Useful HTML Form Tags</h1>
+      <p>
+        Try each control, then expand the explanation to learn how it works.
+      </p>
+    </header>
+
+    <main>
+      <section aria-labelledby="form-controls-heading">
+        <h2 id="form-controls-heading">Form controls</h2>
+
+        <form action="#" method="get">
+         <!-- Field Set -->
+          <fieldset>
+            <legend>Course application example</legend>
+
+              <!-- Drop Down -->
+            <p>
+              <label for="course">Choose a course:</label>
+              <select id="course" name="course" required>
+                <option value="" selected disabled>
+                  Select a course
+                </option>
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+                <option value="javascript">JavaScript</option>
+              </select>
+            </p>
+
+              <!-- Text Area -->
+            <p>
+              <label for="message">Why do you want to learn it?</label><br />
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                cols="40"
+                maxlength="300"
+                placeholder="Write up to 300 characters"
+              ></textarea>
+            </p>
+
+             <!-- Data Lists -->
+            <p>
+              <label for="city">City:</label>
+              <input
+                id="city"
+                name="city"
+                type="text"
+                list="city-suggestions"
+                placeholder="Choose or type a city"
+              />
+              <datalist id="city-suggestions">
+                <option value="Delhi">Delhi</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Bengaluru">Bengaluru</option>
+              </datalist>
+            </p>
+
+            <button type="submit">Submit application</button>
+          </fieldset>
+        </form>
+
+        <!-- Summary Details -->
+        <details>
+          <summary>How do select and datalist differ?</summary>
+          <p>
+            A <code>select</code> lets the user choose from its listed options.
+            A <code>datalist</code> suggests options for a text input, but the
+            user can also type a different value.
+          </p>
+        </details>
+
+        <!-- Summary Details -->
+        <details>
+          <summary>What does textarea do?</summary>
+          <p>
+            A <code>textarea</code> collects multi-line text. Use
+            <code>rows</code> to set its visible height and
+            <code>maxlength</code> to limit how many characters can be entered.
+          </p>
+        </details>
+      </section>
+    </main>
+  </body>
+</html>

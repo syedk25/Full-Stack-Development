@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML Semantic Elements</title>
+  </head>
+  <body>
+    <!-- Contains(titel,logo, nav links) -->
+    <header>
+      <h1>Sementic Elements</h1>
+    </header>
+
+    <!-- Contains nav links -->
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#article">Article</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+    <!-- Hold primary content (unique) -->
+    <main id="home">
+      <hr />
+      <!-- Group the Related content -->
+      <section aria-labelledby="latest-heading">
+        <!-- Independent Content (blog, post, news) -->
+        <article id="article">
+          <header>
+            <h3>Why semantic HTML matters</h3>
+            <p>
+              Published on
+              <time datetime="2026-12-10">December 10, 2026</time>
+            </p>
+          </header>
+
+          <p>
+            Semantic elements describe the purpose of their content. For
+            example, use <code>nav</code> for navigation and
+            <code>article</code> for content that can stand on its own.
+          </p>
+
+          <figure>
+            <blockquote>
+              <p>
+                Choose an HTML element that describes what the content means.
+              </p>
+            </blockquote>
+            <figcaption>HTML learning note</figcaption>
+          </figure>
+
+          <footer>
+            <p>Article category: HTML basics</p>
+          </footer>
+        </article>
+      </section>
+      <hr />
+      <!--Sidebar Content Related to main Content -->
+      <aside aria-labelledby="related-heading">
+        <h2 id="related-heading">Related topics</h2>
+        <ul>
+          <li><a href="#article">Accessible page structure</a></li>
+          <li><a href="#about">About this lesson</a></li>
+        </ul>
+      </aside>
+
+      <section id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">About semantic elements</h2>
+        <p>
+          Elements such as <code>header</code>, <code>main</code>,
+          <code>article</code>, and <code>footer</code> give browsers and
+          assistive technologies useful information about the page structure.
+        </p>
+
+        <details>
+          <summary>Is div a semantic element?</summary>
+          <p>
+            No. <code>div</code> is a generic container. Use it when no semantic
+            element fits, and choose a semantic element when it describes the
+            content's purpose.
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <!-- bottom section of the web-page -->
+    <footer>
+      <address>
+        Contact the lesson author:
+        <a href="mailto:teacher@example.com">teacher@example.com</a>
+      </address>
+      <p>Copyright 2026 HTML Learning</p>
+    </footer>
+  </body>
+</html>

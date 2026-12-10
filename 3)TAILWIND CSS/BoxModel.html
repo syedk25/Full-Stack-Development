@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Box Model</title>
+    <!-- Tailwind CSS Browser CDN (v4) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="min-h-screen bg-slate-100 p-6 text-slate-900">
+    <main class="mx-auto max-w-2xl">
+      <h1 class="mb-2 text-3xl font-bold">CSS Box Model</h1>
+      <p class="mb-8 text-slate-700">
+        Every HTML element is a box made of content, padding, border, and
+        margin.
+      </p>
+
+      <section
+        aria-label="Box model example"
+        class="rounded-lg bg-amber-100 p-4"
+      >
+        <p class="font-semibold text-amber-900">
+          Margin: <code>m-6</code> (24px) — space outside the element
+        </p>
+
+        <article class="m-6 border-4 border-blue-700 bg-sky-100 p-6">
+          <p class="mb-3 text-center font-semibold text-blue-900">
+            Border: <code>border-4</code> (4px)
+          </p>
+
+          <div class="bg-white p-4 text-center">
+            <p class="font-bold">Content</p>
+            <p class="text-sm text-slate-600">
+              The text and its content area
+            </p>
+          </div>
+
+          <p class="mt-3 text-center font-semibold text-sky-900">
+            Padding: <code>p-6</code> (24px) — space between content and border
+          </p>
+        </article>
+      </section>
+
+      <section class="mt-8 rounded-lg bg-white p-5 shadow-sm">
+        <h2 class="mb-3 text-xl font-bold">How to read the example</h2>
+        <ol class="list-inside list-decimal space-y-2 text-slate-700">
+          <li>
+            <strong>Content</strong> is the text or other material inside the
+            element.
+          </li>
+          <li>
+            <strong>Padding</strong> adds space inside the border. Here,
+            <code>p-6</code> means 24 pixels on each side.
+          </li>
+          <li>
+            <strong>Border</strong> surrounds the padding and content. Here,
+            <code>border-4</code> means a 4-pixel border.
+          </li>
+          <li>
+            <strong>Margin</strong> adds space outside the border. Here,
+            <code>m-6</code> means 24 pixels around the element; the amber
+            background makes that space visible.
+          </li>
+        </ol>
+        <p class="mt-4 text-slate-700">
+          With Tailwind's default spacing scale, <code>p-6</code> and
+          <code>m-6</code> are each 1.5rem (usually 24px).
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
