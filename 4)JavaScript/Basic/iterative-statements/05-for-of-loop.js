@@ -3,4 +3,4 @@ for(var student of students){
     console.log(student);
 }
 
-// iterate over the index or key of array or object
+// iterate over the values of (array || object)
