@@ -18,7 +18,7 @@ console.log(days.toLocaleString()); //12/11/2026, 6:42:06 AM
 
 const now = new Date();
 
-// live time
+/* // live time
 let h, m, s;
 setInterval(() => {
   h = now.getHours();
@@ -29,7 +29,7 @@ setInterval(() => {
 }, 1000);
 function print(h, m, s) {
   console.log(h, ":", m, ":", s);
-}
+} */
 
 // timestamps
 
@@ -46,3 +46,11 @@ const day = Math.round(hours / 24);
 console.log(mins);
 console.log(hours);
 console.log(`this video is published ${day} ago`);
+
+console.log(now.toLocaleDateString()) // 12/11/2026
+console.log(now.toDateString())  // Fri Dec 11 2026
+console.log(now.toLocaleTimeString()) // 11:22:20 PM
+console.log(now.toLocaleString()) // 12/11/2026, 11:22:20 PM
+
+
+
