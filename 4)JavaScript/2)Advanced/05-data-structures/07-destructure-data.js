@@ -1,35 +1,68 @@
+// Unpack values from object/array
+
+/* Array Destructure */
 let numbers = [1, 2, 3, "four", true];
 
-let [, , , num] = numbers;   // skip values
+let [a, b, c, d, e] = numbers; // a=1, b=2, c=3, d="four", e=true
 
-console.log(num);
+// 1)Skip values
+let [, , , num] = numbers; // num= four
+
+// 2)set default
+let [, , , , , num1 = "one"] = numbers; // num1=one (because there is no 6th element)
  
+/* rest operator (...) in array destructuring */
+let [first,...rest]=[1,2,3,4,5]
+console.log(" array : [1,2,3,4,5] \n first : ",first,"\n rest : ",rest )
 
-let [, , , num1 = "one"] = numbers;  //set default
+/* Object */
+let student = {
+  name: "A",
+  standard: 10,
+  marks: { m1: 98, m2: 69, m3: 60, m4: 93, m5: 99 },
+  subjects: ["Tamil", "English", "Math", "Sciench", "SocialScience"],
+};
 
-console.log(num1);
+/* Object Destructure */
+let { name, standard } = student;
 
+/* Renaming key */
+let { name: fullName, standard: cls } = student;
+console.log(fullName, cls);
 
-let user={name:"k.syed",age:21}
+/* Set Default */
+let { age = 21 } = student; // if there is no key matches
+console.log(age); // 21
 
-let{name,age}=user
+/* Nested Destructure */
+let {
+  marks: { m1, m2 },
+} = student;
 
-console.log(name,age)
+/* Object Contain Array */
+let {
+  subjects: [, , , , fouvorite],
+} = student;
+console.log(fouvorite);
 
-let{name:Uname}=user //set new name 
+let {
+  id,
+  marks: { m3, m4, m5 },
+} = student;
 
-console.log(Uname)
+/* Array Contain Object */
+let users = [
+  { id: 1, name: "A", role: "developer" },
+  { id: 2, name: "B", role: "tester" },
+  { id: 3, name: "C", role: "manager" },
+];
 
-users={age:22}
+let [{role}]=users;
+console.log(role); // developer
 
-let{name:UserName="king"}=users  // set default
+let [,,{role:Roll}]=users;
+console.log(Roll) // manager
 
-console.log(UserName)
-
-
-let nestedObject={id:1,profile:{name1:"k",age1:20}}
-
-let {id,profile:{name1,age1}}=nestedObject
-
-console.log(id,name1,age1)
-
+/* in object destructuring */
+let {name1,...details}={id:1,name1:"king",age:21}
+console.log(  " object : {id:1,name1:king,age:21} \n name1 : ",  name1,  "\n details : ",  details);

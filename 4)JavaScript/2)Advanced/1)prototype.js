@@ -1,4 +1,14 @@
-var employee = function(name, age, salary){
+// Prototypap inheritance
+// An object inherits properties from another Objects
+
+let parent={name:"parent",money:10000}
+
+let child=Object.create(parent) // now child can access parent
+
+console.log(child.money) // 10000
+
+var employee = function(name, age, salary)
+{
     this.name = name;
     this.age = age;
     this.salary = salary;

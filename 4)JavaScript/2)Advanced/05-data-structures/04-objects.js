@@ -3,7 +3,7 @@ var user = {
   name: "syed",
   skill: "Full Stack Web Development",
   isActive: true,
-  age:  21,
+  age: 21,
   getUserInfo: function (role) {
     return `${this.name} has full user access, and his role is ${role}`;
   },
@@ -26,15 +26,3 @@ console.log(Object.freeze(user)); // makes object immutable
 console.log(Object.seal(user)); // prevent add & remove allow modify
 
 console.log(user.hasOwnProperty("skill")); // check if it is exist
-
-/* Destructuring object */
-let { name, skill } = user;
-console.log(name, skill); // syed Full Stack Web Development
-
-/* Renaming key */
-let { name: fullname, skill: jobTitle } = user;
-console.log(fullname, jobTitle); // syed Full Stack Web Development
-
-/* Set Default */
-let{age=21}=user; // if there is no key matches 
-console.log(age) // 21
