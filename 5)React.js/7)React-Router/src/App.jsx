@@ -1,13 +1,12 @@
-import { useState } from "react"; 
+import { useState } from "react";
+import { Link, Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import Home from "./Home.jsx";
-import SignUp from "./SignUp";
 import Login from "./Login";
+import Product from "./Product";
 import ProductDetail from "./ProductDetail";
 import ProductList from "./ProductList";
-import Product from "./Product";
-import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
-export default function App() {
-  const [count, setCount] = useState(0);
+import SignUp from "./SignUp";
+export default function App() { 
 
   let user = { name: "k.syed", city: "solamadevi" };
 
@@ -18,9 +17,11 @@ export default function App() {
           <li>
             <Link to="/">Home</Link>
           </li>
-          <li>              
-            <Link to={`/login/${user.name}`}>Login</Link>    {/*  route parameter */}
-          </li>                                              {/*  passed inside the url */}
+          <li>
+            <Link to={`/login/${user.name}`}>Login</Link>{" "}
+            {/*  route parameter */}
+          </li>{" "}
+          {/*  passed inside the url */}
           <li>
             <Link to="/signup">Sign Up</Link>
           </li>
@@ -31,10 +32,10 @@ export default function App() {
         <div className="bg-gray-300 min-h-screen flex flex-col items-center justify-center">
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/:name" element={<Home />} />          // Receive route parameter
+            <Route path="/:name" element={<Home />} /> // Receive route
+            parameter
             <Route path="/login/:user" element={<Login />} />
             <Route path="/signup" element={<SignUp />} />
-
             <Route path="/product" element={<Product />}>
               <Route path="details" element={<ProductDetail />} />
               <Route index path="list" element={<ProductList />} />
@@ -45,4 +46,4 @@ export default function App() {
       </Router>
     </div>
   );
-} 
+}

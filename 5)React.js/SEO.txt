@@ -3,9 +3,9 @@ SEO
 SEO is one of the last professional touches before deploying your portfolio.
 Step 1: Update index.html
  		<head>
-  			<meta charset="UTF-8" />
+  		 <meta charset="UTF-8" />
 
- 			<meta  name="viewport" content="width=device-width, initial-scale=1.0" />
+ 			 <meta  name="viewport" content="width=device-width, initial-scale=1.0" />
 
  			 <title>K. Syed | Java Full Stack Developer</title>
 
@@ -15,7 +15,7 @@ Step 1: Update index.html
 
   			<meta name="author"  content="K. Syed" />
 	
- 			 <meta name="robots" content="index, follow" />
+ 			  <meta name="robots" content="index, follow" />
 	
   			<link rel="icon" href="/favicon.ico" />
 		</head>

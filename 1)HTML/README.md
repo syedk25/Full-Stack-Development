@@ -13,8 +13,6 @@
 
 ### 3) To generate random text : ( lorem<number(0 to 999)> )
 
-### 4) Add Extensionl; Auto Rename Tag
-
 
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 

@@ -1,16 +1,67 @@
-# React + Vite
+## Props;
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+1. input passed into components.
+2. it make components dynamic and reusable.
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```jsx
+import "./App.css";
+import Content from "./Components/Content.jsx";
+import Footer from "./Components/Footer.jsx";
+import Header from "./Components/Header.jsx";
 
-## React Compiler
+function App() {
+  let user = { id: 1, name: "don" };  // object
+  return (
+    <div className="flex flex-col   h-screen">
+      <Header user={user}/>  // object passed to component
+      <Content user={user}/> // object passed to component
+      <Footer />
+    </div>
+  );
+}
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+export default App;
+```
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```jsx
+function Header({ user}) { // exact name used to receive props
+  return (
+    <div className="flex  bg-blue-400 p-4 flex-row justify-between h-8 items-center ">
+      <div>Learn React</div>
+      <h6 className="border-2 rounded-full w-7 h-7">{user.name.charAt(0)}</h6>
+    </div>
+  );
+}
+
+export default Header;
+```
+
+
+```jsx
+ 
+function Content({user:{name,id}}) {
+  return (
+    <div className="flex-1 flex flex-col justify-center">
+      <h1>User Id : {id}</h1>
+       <h1>User Name : {name}</h1>
+    </div>
+  );
+}
+
+export default Content;
+```
+
+
+```jsx
+import React from 'react'
+
+function Footer() {
+  return (
+    <div className='p-2 bg-blue-400'>Footer</div>
+  )
+}
+
+export default Footer
+```

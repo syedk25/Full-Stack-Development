@@ -1,16 +1,54 @@
-# React + Vite
+# Event handling
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> every event always send event object to it's handler function by browser.
 
-Currently, two official plugins are available:
+#### Some events;
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+onClick(),onChange(),onSubmit()
 
-## React Compiler
+1) if argumens use  arrow function ( ) => { }     : onClick( () = { sayHello( name ) } )
+2) if no arguments use function name only     : onClick = { sayHello }
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+##### Event Object
 
-## Expanding the ESLint configuration
+```WebAssembly
+<button onClick={handleClick}>click</button>
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+function handleClick(event){
+	console.log(event.name);
+    console.log(event.target);
+}
+```
+
+##### Handling Input changes
+
+```WebAssembly
+const[value,setValue]=useState();
+
+<input type="text" value={value} onChange={(event) => {event.target.value}}/>
+```
+
+##### Handling Form submission
+
+```WebAssembly
+<form onSubmit={(event)=>{event.preventDefault();}}
+	<input type="submit" name="Click to Submit"/>
+</form>
+```
+
+> Always call the preventDefault( ); to Stop browser reloading behaviour
+
+##### Handling Form inputs
+
+```jsx
+ function handleChange(event) {
+    const { name, value } = event.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  }
+
+<input type="text"	name="username"  value={form.username}
+       onChange={handleChange}   placeholder="Username" />
+  
+<input type="password"  name="password" value={form.password}
+        onChange={handleChange}  placeholder="Password"/>
+```

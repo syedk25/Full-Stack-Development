@@ -1,16 +1,59 @@
-# React + Vite
+## Conditional Rendering;
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+1. display the different UI/execute based on the condition
 
-Currently, two official plugins are available:
+## Types;
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. logical ( && )
+2. ternary ( (condition) ? (if true) : (if false) ; )
+3. switch ( multipe condition )
 
-## React Compiler
+```jsx
+import React from "react";
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+function Content() {
+  const [count, setCount] = React.useState(0);
 
-## Expanding the ESLint configuration
+  return (
+    <div className="flex-1 flex justify-center items-center flex-col gap-2 text-2xl">
+      <h1>Click to Unlock Rewards</h1>
+      <button
+        className="bg-rose-500 py-4 px-6 rounded"
+        onClick={() => {
+          setCount((previousCount) => previousCount + 1);
+        }}
+      >
+        Click Me! : {count}
+      </button>
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+      {/* using logical */}
+      {count == 0 && <p>Start Click! To unlocked Rewards! 🎁</p>}
+
+      {/* using ternary */}
+      {count != 0 &&
+        (count < 10 ? <>You are doing well!</> : <> Keep Going!</>)}
+
+      {/* using switch  */}
+      <h1>
+        {() => {
+          /* using switch  */
+          {
+            switch (true) {
+              case count < 5:
+                return "Beginner Level! 🙃";
+              case count < 10:
+                return "Intermediate Level! 🤗";
+              case count < 20:
+                return "Master Level! 🤯";
+              default:
+                return "All levels completed! 🎉";
+            }
+          }
+        }}
+      </h1>
+    </div>
+  );
+}
+
+export default Content;
+```

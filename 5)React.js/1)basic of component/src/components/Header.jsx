@@ -1,9 +1,8 @@
-function Header(){
-    return (
-        <header className="relative flex justify-center bg-gray-400 py-5 rounded-xl">
-            <h1 className="text-4xl font-semibold">Learn React</h1>
-        </header>
-    )
+function Header() {
+  return (
+    <header className="bg-blue-400 text-center p-2">
+      Learn React
+    </header>
+  );
 }
-
-export default Header
+export default Header;

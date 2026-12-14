@@ -1,87 +1,119 @@
- 🛤 What is React Router?
-- React by itself only builds single-page apps (SPA).
-- That means everything is one page, and React just swaps components in and out.
-- But real apps need multiple views (Home, About, Contact, etc.).
-- React Router is a library that lets us create virtual pages inside a SPA.
-- It doesn’t reload the browser—it just changes what component is shown, making navigation fast.
+# 🛤 What is React Router?
 
-🛤 Why We Use React Router
-- Navigation without refresh → Clicking links doesn’t reload the whole page.
-- Multiple views → You can organize your app into pages.
-- Dynamic routes → You can show different content based on URL (e.g., /user/123).
-- Cleaner structure → Keeps code modular and easy to maintain.
+1. React Router is a library for  handling navigations in react App without reloading page
+2. ```WebAssembly
+   npm install react-router-dom
+   ```
 
-🛤 How It Works (Step by Step)
+## 🛤 How It Works (Step by Step)
 
 1. Wrap App with BrowserRouter
-import { BrowserRouter } from "react-router-dom";
+   ```JavaScript
+   import { BrowserRouter } from "react-router-dom";
+
+   <BrowserRouter>
+     <App/>
+   <BrowserRouter/>
+   ```
 
 <BrowserRouter>
   <App />
 </BrowserRouter>
 
-
-- BrowserRouter is like a traffic controller.
-- It watches the browser’s URL and decides which component to show.
-- Without this, React doesn’t know how to handle routes.
+- BrowserRouter is a controller.
+- It decides which component to show.
+- It wraps ( Routes, Route )
 
 2. Define Routes
-import { Routes, Route, Link } from "react-router-dom";
+   ```WebAssembly
+   import { Routes, Route, Link } from "react-router-dom";
 
+   <BrowserRouter>
+   	<Link to="/"> Home </Link>
+   	<Link to="/login"> Login </Link>
+   	<Routes>
+   		<Route path="/" element={<Home/>}/>
+   		<Route path="/login" element={<Login/>}/>
+   	</Routes>
+   </BrowserRouter>
+   ```
 
-- Routes → container that holds all possible routes.
-- Route → defines one path and which component to show.
 - Link → clickable navigation that changes the URL without refreshing.
+- Route → defines  the each path and which component to show.
+- Routes → container that holds all possible routes.
 
-3. Example App
+##### Default path:
 
-function App() {
-  return (
-    <div>
-      <nav>
-        <Link to="/">Home</Link> | 
-        <Link to="/about">About</Link> | 
-        <Link to="/contact">Contact</Link>
-      </nav>
+```WebAssembly
+<Route path="*" element={<Home/>}/>
+```
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
-    </div>
-  );
-}
+##### Route parameter:
 
+1. A variable passed inside the URL for passing dynamic value
 
-Explanation:
+##### 1) set url with dynamic value (it changes the ulr)
 
-- <Link to="/">Home</Link> → When clicked, changes URL to / <Home />.
-- <Routes> → Holds all possible paths.
-- <Route path="/about" element={<About />} /> → If URL is /about, show <About />.
+```WebAssembly
+let user={name:'syed',age:20,isAdmin:true}
 
-4. Page Components
-function Home() {
-  return <h2>Welcome to Home Page</h2>;
-}
+<Link to={`/login/${user.name}`} > Login </Link>
+```
 
-function About() {
-  return <h2>About Us</h2>;
-}
+##### 2) configure the route
 
-function Contact() {
-  return <h2>Contact Page</h2>;
-}
+```WebAssembly
+<Route path="/login/:user" element={<Login/>} />
+```
 
+1. it expect the same url to laod component
+2. :user :  it's a placeholder,that accept whatever the value comes after the "/login"
 
-- Each function is a separate page.
-- React Router decides which one to render based on the URL.
+##### 3) Use the Value from the URL
 
-✅ How It All Connects
-- BrowserRouter → watches the URL.
-- Routes + Route → map URLs to components.
-- Link → lets users navigate without refresh.
-- Components → act like pages inside the SPA.
+  --> In Login.jsx
 
-🎯 Checkpoint: You now understand what React Router is, why we use it, and how it works line by line.
-👉 Next milestone: we can explore Dynamic Routing (e.g., /user/123) where the route changes based on parameters
+```WebAssembly
+import {useParams} from './react-router-dom'
+
+let {user}=useParams();
+```
+
+## Nested Routes
+
+1. A Route defined inside the another Route
+2. ```WebAssembly
+   <Routes>
+   		<Route path="/products" element={<Products/>}/>
+   			<Route path="details" element={<Details/>}/>
+   			<Route path="lists" element={<Lists/>}/>
+   			<Route path="stock" element={<Stock/>}/>
+   			<Route index element={<Lists/>}/>          // default load
+   		<<Route/>
+   </Routes>
+   ```
+
+   1) Nested path should not start with "/"
+
+3) In Products.jsx
+
+   ```WebAssembly
+   import {Outlet} from './react-router-dom';
+
+   <Link to="details">Details</Link>
+   <Link to="lists">Lists</Link>
+   <Outlet/>
+   ```
+
+   Outlet : Place to render the child component to parent component
+
+## useNavigate
+
+1. Programetically change the url
+2. ```WebAssembly
+   import {useNavigate} from './react-router-dom'
+
+   const navigate=useNavigate();
+
+   <button onClick={()=>{navigate("/home")}}>Home</button>
+   ```

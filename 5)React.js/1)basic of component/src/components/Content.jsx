@@ -1,14 +1,8 @@
-import React from 'react'
-import styled from 'styled-components'
-import CounterApp from './CounterApp'
-
-
 function Content() {
   return (
-    <main className='min-h-screen bg-gray-100 p-4'>
-        <CounterApp/>
+    <main className="flex flex-1 items-center justify-center bg-amber-100">
+      Basic Component
     </main>
   );
-}
-
-export default Content
+} 
+export default Content;

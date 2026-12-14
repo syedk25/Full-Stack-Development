@@ -1,85 +1,47 @@
 import React from "react";
 
-const buttonStyle = {
-  width: "150px",
-  height: "50px",
-  backgroundColor: "red",
-  color: "white",
-  border: "none",
-  borderRadius: "6px",
-  cursor: "pointer"
-};
-
 function Content() {
-  const [data, setData] = React.useState("success");
-
-  function displayComponent() {
-    switch (data) {
-      case "loading":
-        return loadingComponent();
-      case "error":
-        return errorComponent();
-      case "success":
-        return successComponent();
-    }
-  }
-
   const [count, setCount] = React.useState(0);
 
-  let remainingClicks = 10 - count;
-
-  const increase = () => {
-    setCount(count + 1);
-  };
-
-  if (count > 10) {
-    <>
-      <p>you clicked {count} times</p>
-      <p>Remaining clicks: {remainingClicks}</p>
-    </>;
-  }
-
   return (
-    <div>
-      <h1>Click to Unlock Rewards 🎉</h1>
-      <h1>Count: {count}</h1>
-      <button style={buttonStyle} onClick={increase}>
-        Click
+    <div className="flex-1 flex justify-center items-center flex-col gap-2 text-2xl">
+      <h1>Click to Unlock Rewards</h1>
+      <button
+        className="bg-rose-500 py-4 px-6 rounded"
+        onClick={() => {
+          setCount((previousCount) => previousCount + 1);
+        }}
+      >
+        Click Me! : {count}
       </button>
 
-      {/* using ternary operator to conditionally render the message based on the count value */}
-      {count >= 10 ? <p>You have unlocked a reward! 🎁</p> : <p>Keep clicking to unlock rewards!</p>}
+      {/* using logical */}
+      {count == 0 && <p>Start Click! To unlocked Rewards! 🎁</p>}
 
-      {/* using logical AND operator to conditionally render the message only when count is greater than or equal to 10 */}
-      {count >= 10 && <p>You have unlocked a reward! 🎁</p>}
+      {/* using ternary */}
+      {count != 0 &&
+        (count < 10 ? <>You are doing well!</> : <> Keep Going!</>)}
 
-      {/* using switch statement to conditionally render different components based on the value of data */}
-      {displayComponent()}
+      {/* using switch  */}
+      <h1>
+        {() => {
+          /* using switch  */
+          {
+            switch (true) {
+              case count < 5:
+                return "Beginner Level! 🙃";
+              case count < 10:
+                return "Intermediate Level! 🤗";
+              case count < 20:
+                return "Master Level! 🤯";
+              default:
+                return "All levels completed! 🎉";
+            }
+          }
+        }}
+      </h1>
     </div>
   );
 }
 
 export default Content;
-
-function loadingComponent() {
-  return (
-    <div>
-      <h1>Loading...⏳</h1>
-    </div>
-  );
-}
-
-function errorComponent() {
-  return (
-    <div>
-      <h1>Error occurred!❌</h1>
-    </div>
-  );
-}
-function successComponent() {
-  return (
-    <div>
-      <h1>Data loaded successfully!✅</h1>
-    </div>
-  );
-}
