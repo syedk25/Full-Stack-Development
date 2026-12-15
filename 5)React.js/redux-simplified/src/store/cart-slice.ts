@@ -18,7 +18,8 @@ export const cartSlice = createSlice({
   name: "cart",
   initialState: initialState,
   reducers: {
-    addToCart(state, action : PayloadAction<{id: string, title: string, price: number;}>) {
+    addToCart(state, action : PayloadAction<{id: string, title: string, price: number;}>)
+    {
         const itemIndex = state.items.findIndex((item) => item.id === action.payload.id);
         if(itemIndex >= 0) {
             state.items[itemIndex].quantity += 1; // you can directly mutate the state in createSlice because it uses Immer under the hood

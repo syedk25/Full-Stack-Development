@@ -45,6 +45,10 @@ export default counterSlice.reducer;
 
 	reducers : functions to update state
 
+	counterSlice.actions : ReduxToolkit automatically generate this object, it contain all functions
+
+	counterSlice.reducer : it is the slice, to import in store
+
 2) Create store.js ; ( it keeps final results )
 
 ```JSX
@@ -54,10 +58,14 @@ import counterSlice from '../features/counter/counterSlice'; // import slice
 
 export const store = configureStore({
   reducer: {
-    counter: counterReducer,
+    counter: counterSlice,  // attach to store
   },
 });
 ```
+
+		counter : name of the slice you fix
+
+		counterSlice : exported slice name
 
 3) Connect redux-toolkit & react
 
@@ -84,7 +92,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { decrement, increment, incrementByAmount } from './counterSlice';
 
 export function Counter() {
-  // 1. Read data from the store
+// 1. Read from store.   | whole redux store| slice |state 
   const count = useSelector((state) => state.counter.value);
   
   // 2. Get the dispatch function
@@ -94,22 +102,16 @@ export function Counter() {
   return (
     <div>
       <h2>Count: {count}</h2>
-    
+  
       {/* Dispatch basic actions */}
-      <button onClick={() => dispatch(increment())}>
-        +1
-      </button>
-      <button onClick={() => dispatch(decrement())}>
-        -1
-      </button>
+      <button onClick={() => dispatch(increment())}> +1 </button>
+      <button onClick={() => dispatch(decrement())}> -1 </button>
 
       {/* Dispatch an action with a payload */}
       <div>
-        <input
-          type="number"
-          value={incrementAmount}
-          onChange={(e) => setIncrementAmount(e.target.value)}
-        />
+        <input type="number" value={incrementAmount}
+          onChange={(e) => setIncrementAmount(e.target.value)} />
+      
         <button onClick={() => dispatch(incrementByAmount(Number(incrementAmount) || 0))}>
           Add Amount
         </button>
@@ -119,8 +121,5 @@ export function Counter() {
 }
 ```
 
-**`useSelector((state) => state.counter.value)`** extracts the specific piece of data .
 
-**`dispatch(increment())`** sends the action object  to the Redux store.
-
-**`incrementByAmount(Number(incrementAmount))`** passes the argument directly into `action.payload` inside your reducer.
+.....

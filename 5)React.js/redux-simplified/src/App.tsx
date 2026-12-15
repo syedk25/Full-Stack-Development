@@ -10,7 +10,7 @@ function App() {
     <>
     <Provider store={store}>
       <Header />
-      <Shop>
+      <Shop >
         {DUMMY_PRODUCTS.map((product) => (
           <li key={product.id}>
             <Product {...product} />
