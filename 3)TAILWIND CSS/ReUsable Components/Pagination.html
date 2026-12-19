@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailwind Pagination</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-slate-50 p-8 text-slate-800">
+    <main class="mx-auto max-w-3xl">
+      <h1 class="mb-6 text-2xl font-bold">Pagination example</h1>
+
+      <nav
+        aria-label="Pagination"
+        class="flex items-center justify-center gap-2"
+      >
+        <button
+          id="previous"
+          type="button"
+          class="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          Previous
+        </button>
+        <div
+          id="pages"
+          class="flex items-center gap-2"
+          role="group"
+          aria-label="Choose a page"
+        ></div>
+        <button
+          id="next"
+          type="button"
+          class="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          Next
+        </button>
+      </nav>
+      <p
+        id="page-status"
+        class="mt-4 text-center text-sm text-slate-600"
+        aria-live="polite"
+      ></p>
+    </main>
+
+    <script>
+      const totalPages = 5;
+      let currentPage = 1;
+      const pages = document.getElementById("pages");
+      const previous = document.getElementById("previous");
+      const next = document.getElementById("next");
+      const status = document.getElementById("page-status");
+
+      function renderPagination() {
+        pages.replaceChildren();
+        for (let page = 1; page <= totalPages; page++) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = page;
+          button.setAttribute("aria-label", `Go to page ${page}`);
+          button.className =
+            page === currentPage
+              ? "rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm"
+              : "rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100";
+          if (page === currentPage) button.setAttribute("aria-current", "page");
+          button.addEventListener("click", () => {
+            currentPage = page;
+            renderPagination();
+          });
+          pages.appendChild(button);
+        }
+
+        previous.disabled = currentPage === 1;
+        next.disabled = currentPage === totalPages;
+        status.textContent = `Page ${currentPage} of ${totalPages}`;
+      }
+
+      previous.addEventListener("click", () => {
+        if (currentPage > 1) {
+          currentPage--;
+          renderPagination();
+        }
+      });
+      next.addEventListener("click", () => {
+        if (currentPage < totalPages) {
+          currentPage++;
+          renderPagination();
+        }
+      });
+
+      renderPagination();
+    </script>
+  </body>
+</html>

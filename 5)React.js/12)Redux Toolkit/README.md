@@ -123,3 +123,43 @@ export function Counter() {
 
 
 .....
+
+## Async API requests with `createAsyncThunk`
+
+`createAsyncThunk` runs an asynchronous task (for example, `fetch`) and
+automatically dispatches lifecycle actions:
+
+- `pending`: the request has started.
+- `fulfilled`: the request succeeded; its returned value is in `action.payload`.
+- `rejected`: the request failed; the error is in `action.payload` when using
+  `rejectWithValue`, or otherwise in `action.error`.
+
+This project includes a working example that fetches users from JSONPlaceholder.
+Click **Fetch users** in the app to see each state and the returned user list.
+
+The flow is:
+
+1. `src/store/UsersSlice.js` defines `fetchUsers` with `createAsyncThunk`.
+2. Its `extraReducers` update `status`, `data`, and `error` for each lifecycle
+   action.
+3. `src/store/store.js` registers the users reducer under `state.users`.
+4. `src/Users.jsx` dispatches `fetchUsers()` and renders the matching UI state.
+
+Use the same pattern for another API: replace the URL and shape the returned
+data, then update the slice's initial state and component to match that data.
+
+## Separate actions with `extraReducers`
+
+This is a separate, non-async example. It shows a slice reacting to an action
+created outside that slice:
+
+1. `src/store/scoreActions.js` creates and exports `resetScore` with
+   `createAction`.
+2. `src/store/ScoreSlice.js` defines `increaseScore` in `reducers`, but handles
+   the external `resetScore` action in `extraReducers`.
+3. `src/ExtraReducersExample.jsx` dispatches both actions and displays the score.
+
+Use `reducers` for actions that belong to a slice; Redux Toolkit creates their
+action creators for you. Use `extraReducers` when a slice needs to respond to an
+action created elsewhere. `extraReducers` handles actions but does not create
+action creators.

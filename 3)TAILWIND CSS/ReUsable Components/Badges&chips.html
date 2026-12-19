@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Badges & Chips</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-slate-100 px-4 py-10 text-slate-800">
+    <main class="mx-auto max-w-4xl space-y-8">
+      <header>
+        <h1 class="text-3xl font-bold">Badges & Chips</h1>
+        <p class="mt-2 text-slate-600">
+          Small labels for statuses, tags, counts, and categories.
+        </p>
+      </header>
+
+      <section class="rounded-2xl bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-lg font-semibold">Status badges</h2>
+        <div class="flex flex-wrap gap-3">
+          <span
+            class="rounded-full bg-emerald-100 px-3 py-1 text-sm font-medium text-emerald-700"
+            >Active</span
+          >
+          <span
+            class="rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-700"
+            >Pending</span
+          >
+          <span
+            class="rounded-full bg-red-100 px-3 py-1 text-sm font-medium text-red-700"
+            >Offline</span
+          >
+          <span
+            class="rounded-full bg-blue-100 px-3 py-1 text-sm font-medium text-blue-700"
+            >In review</span
+          >
+        </div>
+      </section>
+
+      <section class="rounded-2xl bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-lg font-semibold">Badges with icons</h2>
+        <div class="flex flex-wrap gap-3">
+          <span
+            class="inline-flex items-center gap-1.5 rounded-md bg-violet-100 px-3 py-1 text-sm font-medium text-violet-700"
+          >
+            <span class="h-2 w-2 rounded-full bg-violet-500"></span>
+            Featured
+          </span>
+          <span
+            class="inline-flex items-center rounded-md bg-slate-800 px-3 py-1 text-sm font-medium text-white"
+          >
+            12 new
+          </span>
+          <span
+            class="inline-flex items-center gap-1 rounded-md border border-slate-200 px-3 py-1 text-sm text-slate-700"
+          >
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M10 2l2.15 4.36 4.81.7-3.48 3.39.82 4.79L10 13.08l-4.3 2.16.82-4.79-3.48-3.39.7-4.81L10 2z"
+              />
+            </svg>
+            4.8
+          </span>
+        </div>
+      </section>
+
+      <section class="rounded-2xl bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-lg font-semibold">Filter chips</h2>
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            class="rounded-full border border-sky-600 bg-sky-600 px-4 py-2 text-sm font-medium text-white"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            class="rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            Design
+          </button>
+          <button
+            type="button"
+            class="rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            Development
+          </button>
+          <button
+            type="button"
+            class="rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            Marketing
+          </button>
+        </div>
+      </section>
+
+      <section class="rounded-2xl bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-lg font-semibold">Tags with close buttons</h2>
+        <div class="flex flex-wrap gap-2">
+          <span
+            class="inline-flex items-center gap-2 rounded-full bg-sky-100 py-1 pl-3 pr-2 text-sm text-sky-800"
+          >
+            Tailwind CSS
+            <button
+              type="button"
+              aria-label="Remove Tailwind CSS"
+              class="grid h-5 w-5 place-items-center rounded-full hover:bg-sky-200"
+            >
+              &times;
+            </button>
+          </span>
+          <span
+            class="inline-flex items-center gap-2 rounded-full bg-rose-100 py-1 pl-3 pr-2 text-sm text-rose-800"
+          >
+            JavaScript
+            <button
+              type="button"
+              aria-label="Remove JavaScript"
+              class="grid h-5 w-5 place-items-center rounded-full hover:bg-rose-200"
+            >
+              &times;
+            </button>
+          </span>
+          <span
+            class="inline-flex items-center gap-2 rounded-full bg-emerald-100 py-1 pl-3 pr-2 text-sm text-emerald-800"
+          >
+            Beginner
+            <button
+              type="button"
+              aria-label="Remove Beginner"
+              class="grid h-5 w-5 place-items-center rounded-full hover:bg-emerald-200"
+            >
+              &times;
+            </button>
+          </span>
+        </div>
+      </section>
+
+      <section class="rounded-2xl bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-lg font-semibold">Notification chip</h2>
+        <button
+          type="button"
+          class="relative rounded-lg border border-slate-300 p-3 text-slate-700 hover:bg-slate-50"
+          aria-label="Notifications"
+        >
+          <svg
+            class="h-6 w-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7a6 6 0 00-12 0v.7a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.08 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"
+            />
+          </svg>
+          <span
+            class="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-red-500 px-1 text-xs font-bold text-white"
+            >3</span
+          >
+        </button>
+      </section>
+    </main>
+  </body>
+</html>

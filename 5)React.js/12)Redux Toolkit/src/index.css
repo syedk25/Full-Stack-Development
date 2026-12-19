@@ -55,15 +55,23 @@ body {
 }
 
 #root {
-  width: 1126px;
-  max-width: 100%;
+  width: 100%;
   margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
-  display: flex;
-  flex-direction: column;
   box-sizing: border-box;
+}
+
+.app-shell {
+  width: min(900px, 100%);
+  margin: 0 auto;
+  padding: 32px 20px;
+  box-sizing: border-box;
+}
+
+.app-shell h1 {
+  margin-top: 0;
+  text-align: center;
+  font-size: clamp(32px, 6vw, 48px);
 }
 
 h1,
@@ -108,4 +116,103 @@ code {
   line-height: 135%;
   padding: 4px 8px;
   background: var(--code-bg);
+}
+
+.counter-section,
+.users-section {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.counter-section {
+  text-align: center;
+}
+
+.counter-section h2,
+.users-section h2 {
+  color: var(--text-h);
+}
+
+.counter-value {
+  margin: 16px 0;
+  color: var(--text-h);
+  font: 24px var(--mono);
+}
+
+.counter-buttons,
+.users-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.counter-buttons button,
+.fetch-button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.users-section {
+  margin-top: 24px;
+}
+
+.users-header {
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.users-header p,
+.user-card span {
+  color: var(--text);
+}
+
+.fetch-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.request-message,
+.request-error {
+  margin-top: 20px;
+}
+
+.request-error {
+  color: #b91c1c;
+}
+
+.user-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 20px 0 0;
+  list-style: none;
+}
+
+.user-card {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.user-card strong {
+  color: var(--text-h);
+}
+
+@media (max-width: 560px) {
+  .users-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Progress Bar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-slate-100 flex items-center justify-center p-6">
+    <main class="w-full max-w-md rounded-2xl bg-white p-6 shadow-lg">
+      <div class="mb-6">
+        <p class="text-sm font-medium text-slate-500">Project setup</p>
+        <div class="mt-1 flex items-baseline justify-between">
+          <h1 class="text-xl font-bold text-slate-900">Uploading files</h1>
+          <span id="percentage" class="text-sm font-semibold text-indigo-600"
+            >0%</span
+          >
+        </div>
+      </div>
+
+      <div
+        id="progressTrack"
+        class="h-3 w-full overflow-hidden rounded-full bg-slate-200"
+        role="progressbar"
+        aria-label="Upload progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        <div
+          id="progressBar"
+          class="h-full w-0 rounded-full bg-indigo-600 transition-[width,background-color] duration-700 ease-out"
+        ></div>
+      </div>
+
+      <p
+        id="status"
+        class="mt-3 text-sm font-medium text-slate-600"
+        aria-live="polite"
+      >
+        Starting upload...
+      </p>
+
+      <button
+        id="resetButton"
+        type="button"
+        class="mt-5 w-full rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors duration-200 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+      >
+        Run again
+      </button>
+    </main>
+
+    <script>
+      const progressBar = document.getElementById("progressBar");
+      const progressTrack = document.getElementById("progressTrack");
+      const percentage = document.getElementById("percentage");
+      const status = document.getElementById("status");
+      const resetButton = document.getElementById("resetButton");
+
+      let timer;
+
+      function runProgress() {
+        clearInterval(timer);
+        let value = 0;
+
+        progressBar.style.width = "0%";
+        progressBar.className =
+          "h-full w-0 rounded-full bg-indigo-600 transition-[width,background-color] duration-700 ease-out";
+        progressTrack.setAttribute("aria-valuenow", "0");
+        percentage.textContent = "0%";
+        status.textContent = "Starting upload...";
+
+        timer = setInterval(() => {
+          value += 5;
+
+          progressBar.style.width = value + "%";
+          progressTrack.setAttribute("aria-valuenow", value);
+          percentage.textContent = value + "%";
+
+          if (value < 50) {
+            status.textContent = "Uploading files...";
+          } else if (value < 100) {
+            status.textContent = "Almost finished...";
+            progressBar.classList.replace("bg-indigo-600", "bg-amber-500");
+          } else {
+            status.textContent = "Upload complete!";
+            progressBar.classList.replace("bg-amber-500", "bg-emerald-500");
+            clearInterval(timer);
+          }
+        }, 300);
+      }
+
+      resetButton.addEventListener("click", runProgress);
+      runProgress();
+    </script>
+  </body>
+</html>

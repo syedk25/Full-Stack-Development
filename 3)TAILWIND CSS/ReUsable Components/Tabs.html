@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailwind Tabs Example</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-slate-100 p-6 text-slate-900 sm:p-10">
+    <main class="mx-auto max-w-2xl rounded-xl bg-white p-6 shadow-sm sm:p-8">
+      <h1 class="text-2xl font-bold">Project overview</h1>
+      <p class="mt-2 text-slate-600">
+        Switch between sections to explore the project.
+      </p>
+
+      <div
+        class="mt-6 border-b border-slate-200"
+        role="tablist"
+        aria-label="Project sections"
+      >
+        <button
+          id="tab-overview"
+          class="tab-button border-b-2 border-indigo-600 px-4 py-3 text-sm font-medium text-indigo-700"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-overview"
+          tabindex="0"
+        >
+          Overview
+        </button>
+        <button
+          id="tab-features"
+          class="tab-button border-b-2 border-transparent px-4 py-3 text-sm font-medium text-slate-500 hover:text-slate-800"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-features"
+          tabindex="-1"
+        >
+          Features
+        </button>
+        <button
+          id="tab-settings"
+          class="tab-button border-b-2 border-transparent px-4 py-3 text-sm font-medium text-slate-500 hover:text-slate-800"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-settings"
+          tabindex="-1"
+        >
+          Settings
+        </button>
+      </div>
+
+      <section
+        id="panel-overview"
+        class="tab-panel py-6"
+        role="tabpanel"
+        aria-labelledby="tab-overview"
+        tabindex="0"
+      >
+        <h2 class="text-lg font-semibold">Welcome to your project</h2>
+        <p class="mt-2 leading-7 text-slate-600">
+          Keep related information together in focused sections. Select another
+          tab to view its content.
+        </p>
+      </section>
+      <section
+        id="panel-features"
+        class="tab-panel hidden py-6"
+        role="tabpanel"
+        aria-labelledby="tab-features"
+        tabindex="0"
+        hidden
+      >
+        <h2 class="text-lg font-semibold">Key features</h2>
+        <ul class="mt-3 list-inside list-disc space-y-2 text-slate-600">
+          <li>Simple, reusable tab navigation</li>
+          <li>Responsive styling with Tailwind CSS</li>
+          <li>Accessible labels and keyboard controls</li>
+        </ul>
+      </section>
+      <section
+        id="panel-settings"
+        class="tab-panel hidden py-6"
+        role="tabpanel"
+        aria-labelledby="tab-settings"
+        tabindex="0"
+        hidden
+      >
+        <h2 class="text-lg font-semibold">Settings</h2>
+        <p class="mt-2 leading-7 text-slate-600">
+          Add preferences or configuration options for your project here.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      const tabs = [...document.querySelectorAll('[role="tab"]')];
+      const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+      const activeClasses = ["border-indigo-600", "text-indigo-700"];
+      const inactiveClasses = ["border-transparent", "text-slate-500"];
+
+      function activateTab(tab, moveFocus = false) {
+        tabs.forEach((item) => {
+          const isActive = item === tab;
+          item.setAttribute("aria-selected", String(isActive));
+          item.tabIndex = isActive ? 0 : -1;
+          item.classList.remove(
+            ...(isActive ? inactiveClasses : activeClasses)
+          );
+          item.classList.add(...(isActive ? activeClasses : inactiveClasses));
+        });
+
+        panels.forEach((panel) => {
+          const isActive = panel.id === tab.getAttribute("aria-controls");
+          panel.hidden = !isActive;
+          panel.classList.toggle("hidden", !isActive);
+        });
+
+        if (moveFocus) tab.focus();
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activateTab(tab));
+        tab.addEventListener("keydown", (event) => {
+          let nextIndex;
+          if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+          else if (event.key === "ArrowLeft")
+            nextIndex = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === "Home") nextIndex = 0;
+          else if (event.key === "End") nextIndex = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          activateTab(tabs[nextIndex], true);
+        });
+      });
+    </script>
+  </body>
+</html>

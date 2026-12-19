@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ Accordion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-100 px-4 py-16 text-slate-800">
+  <main class="mx-auto max-w-2xl">
+    <header class="mb-8 text-center">
+      <h1 class="text-3xl font-bold">Frequently Asked Questions</h1>
+      <p class="mt-2 text-slate-600">Find answers to commonly asked questions.</p>
+    </header>
+
+    <div class="space-y-3" id="accordion">
+      <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <button type="button" class="accordion-trigger flex w-full items-center justify-between px-6 py-4 text-left font-semibold" aria-expanded="false">
+          What is an accordion?
+          <svg class="h-5 w-5 shrink-0 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.51a.75.75 0 01-1.08 0l-4.25-4.51a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+        <div class="accordion-content grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+          <div class="overflow-hidden">
+            <p class="px-6 pb-5 text-slate-600">An accordion is a collapsible content component that lets users reveal or hide sections of information.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <button type="button" class="accordion-trigger flex w-full items-center justify-between px-6 py-4 text-left font-semibold" aria-expanded="false">
+          Can multiple sections stay open?
+          <svg class="h-5 w-5 shrink-0 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.51a.75.75 0 01-1.08 0l-4.25-4.51a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+        <div class="accordion-content grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+          <div class="overflow-hidden">
+            <p class="px-6 pb-5 text-slate-600">Yes. This example allows each FAQ to be opened independently, so several answers can be visible at once.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <button type="button" class="accordion-trigger flex w-full items-center justify-between px-6 py-4 text-left font-semibold" aria-expanded="false">
+          Is it accessible?
+          <svg class="h-5 w-5 shrink-0 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.51a.75.75 0 01-1.08 0l-4.25-4.51a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+        <div class="accordion-content grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+          <div class="overflow-hidden">
+            <p class="px-6 pb-5 text-slate-600">The buttons use ARIA attributes and remain keyboard accessible. Each trigger is a real button with clear open and closed states.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const content = trigger.nextElementSibling;
+        const icon = trigger.querySelector('svg');
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+        trigger.setAttribute('aria-expanded', String(!isOpen));
+        content.classList.toggle('grid-rows-[0fr]', isOpen);
+        content.classList.toggle('grid-rows-[1fr]', !isOpen);
+        icon.classList.toggle('rotate-180', !isOpen);
+      });
+    });
+  </script>
+</body>
+</html>

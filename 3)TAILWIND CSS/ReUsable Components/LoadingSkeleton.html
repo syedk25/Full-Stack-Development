@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <script src="https://cdn.tailwindcss.com"></script>
+ <title>Loading Skeleton Example</title>
+</head>
+<body class="min-h-screen bg-slate-100 p-6 text-slate-900">
+ <main class="mx-auto max-w-3xl">
+  <h1 class="mb-6 text-2xl font-bold">Latest articles</h1>
+
+  <!-- Replace these placeholders with real content when it has loaded. -->
+  <section aria-label="Loading articles" aria-busy="true" class="space-y-4">
+   <article class="flex gap-4 rounded-xl bg-white p-5 shadow-sm">
+	<div class="h-24 w-24 shrink-0 animate-pulse rounded-lg bg-slate-200"></div>
+	<div class="flex-1 space-y-3 py-1">
+	 <div class="h-4 w-3/4 animate-pulse rounded bg-slate-200"></div>
+	 <div class="h-3 w-full animate-pulse rounded bg-slate-200"></div>
+	 <div class="h-3 w-5/6 animate-pulse rounded bg-slate-200"></div>
+	 <div class="h-3 w-1/4 animate-pulse rounded bg-slate-200"></div>
+	</div>
+   </article>
+
+   <article class="flex gap-4 rounded-xl bg-white p-5 shadow-sm">
+	<div class="h-24 w-24 shrink-0 animate-pulse rounded-lg bg-slate-200"></div>
+	<div class="flex-1 space-y-3 py-1">
+	 <div class="h-4 w-2/3 animate-pulse rounded bg-slate-200"></div>
+	 <div class="h-3 w-full animate-pulse rounded bg-slate-200"></div>
+	 <div class="h-3 w-4/5 animate-pulse rounded bg-slate-200"></div>
+	 <div class="h-3 w-1/4 animate-pulse rounded bg-slate-200"></div>
+	</div>
+   </article>
+  </section>
+  <p class="sr-only" role="status">Loading articles…</p>
+</body>
+</html>

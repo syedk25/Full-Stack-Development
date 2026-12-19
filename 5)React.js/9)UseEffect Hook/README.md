@@ -4,7 +4,7 @@
 
 Types;
 
-1.  useEffect is called after every render
+1. useEffect is called after every render
 
 ```jsx
 useEffect(() => {
@@ -30,3 +30,26 @@ useEffect(() => {
     return () => clearInterval(timer)
   }, [])
 ```
+
+4) useEffect with cleanup function
+
+	--> Return cleanup function from useEffect to clean up effects.
+
+	--> Runs before component unmounts or before the effect runs again.
+
+	--> Great for clearing timers, canceling requests or removing event listeners.
+
+```JSX
+useEffect(()={
+  const timer = setInterval( () => {
+    console.log("Running...");
+  }, 1000);
+
+  return () => {
+    cleanInterval(timer);
+    console.log("cleanup : Timer Cleaned");
+  }; 
+},[]);
+```
+
+...

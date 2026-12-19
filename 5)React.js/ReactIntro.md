@@ -1,6 +1,6 @@
 ## What is React ?
 
-> **1)It's a open source library. ( collection of pre-written code, completely cutomizable )
+> **1)It's a open source javaScript library. ( collection of pre-written code, completely cutomizable )
 > 2)Used to build , fast ,scalable and interactive and SIP (single page application) user-interfaces
 > 3)Developed by facebook.**
 
@@ -28,7 +28,7 @@
    1. always start with use keyword
    2. Special function to use React features
    3. inside the functional components
-   4. [useState()](/home/syed/Projects/Full-Stack-Development/5) , [useContext()](/home/syed/Projects/Full-Stack-Development/5) useRef() , useEffect(), useMemo(), useCallback() 
+   4. [useState()](/home/syed/Projects/Full-Stack-Development/5) , [useContext()](/home/syed/Projects/Full-Stack-Development/5) useRef() , useEffect(), useMemo(), useCallback()
 
 ## How to Create React project;
 

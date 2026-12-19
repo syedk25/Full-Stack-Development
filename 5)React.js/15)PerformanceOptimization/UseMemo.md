@@ -1,5 +1,7 @@
 # useMemo
 
+prevent unnecessary rerenders of the value
+
 It only recompute the value when it's dependency changes
 
 ```JSX

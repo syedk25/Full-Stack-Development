@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Featured Cards</title>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+    <main class="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:py-24">
+      <header class="mx-auto mb-12 max-w-2xl text-center">
+        <p
+          class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-indigo-600"
+        >
+          Discover something new
+        </p>
+        <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">
+          Ideas worth sharing
+        </h1>
+        <p class="mt-4 text-lg leading-8 text-slate-600">
+          A collection of stories, tips, and inspiration for your next big idea.
+        </p>
+      </header>
+
+      <section
+        class="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+        aria-label="Featured articles"
+      >
+        <article
+          class="group overflow-hidden rounded-3xl bg-white shadow-lg shadow-slate-200/70 ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-300/70"
+        >
+          <div
+            class="relative flex h-48 items-end overflow-hidden bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 p-6"
+          >
+            <div
+              class="absolute -right-8 -top-12 h-48 w-48 rounded-full border-[24px] border-white/10"
+            ></div>
+            <div
+              class="absolute right-16 top-10 h-20 w-20 rotate-12 rounded-2xl bg-white/10"
+            ></div>
+            <span
+              class="relative rounded-full bg-white/20 px-3 py-1 text-xs font-semibold tracking-wide text-white backdrop-blur"
+              >DESIGN</span
+            >
+          </div>
+          <div class="p-7">
+            <p class="mb-4 text-sm text-slate-500">
+              8 min read <span class="px-1">·</span> June 12, 2025
+            </p>
+            <h2
+              class="text-xl font-bold tracking-tight group-hover:text-indigo-700"
+            >
+              Build a visual language that lasts
+            </h2>
+            <p class="mt-3 leading-7 text-slate-600">
+              Create a cohesive design system with color, typography, and
+              components that work beautifully together.
+            </p>
+            <a
+              href="#"
+              class="mt-6 inline-flex items-center gap-2 font-semibold text-indigo-600 transition-all group-hover:gap-3"
+              >Read the story <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </article>
+
+        <article
+          class="group overflow-hidden rounded-3xl bg-white shadow-lg shadow-slate-200/70 ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-300/70"
+        >
+          <div
+            class="relative flex h-48 items-end overflow-hidden bg-gradient-to-br from-cyan-500 to-blue-700 p-6"
+          >
+            <div
+              class="absolute -right-6 -top-8 h-44 w-44 rounded-full bg-white/10"
+            ></div>
+            <div
+              class="absolute right-12 top-8 h-28 w-28 rounded-full border-2 border-white/20"
+            ></div>
+            <span
+              class="relative rounded-full bg-white/20 px-3 py-1 text-xs font-semibold tracking-wide text-white backdrop-blur"
+              >DEVELOPMENT</span
+            >
+          </div>
+          <div class="p-7">
+            <p class="mb-4 text-sm text-slate-500">
+              6 min read <span class="px-1">·</span> June 8, 2025
+            </p>
+            <h2
+              class="text-xl font-bold tracking-tight group-hover:text-indigo-700"
+            >
+              Small details, smoother interfaces
+            </h2>
+            <p class="mt-3 leading-7 text-slate-600">
+              Practical frontend patterns that make everyday interactions feel
+              faster and more intuitive.
+            </p>
+            <a
+              href="#"
+              class="mt-6 inline-flex items-center gap-2 font-semibold text-indigo-600 transition-all group-hover:gap-3"
+              >Explore the guide <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </article>
+
+        <article
+          class="group overflow-hidden rounded-3xl bg-white shadow-lg shadow-slate-200/70 ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-300/70 md:col-span-2 lg:col-span-1"
+        >
+          <div
+            class="relative flex h-48 items-end overflow-hidden bg-gradient-to-br from-amber-400 to-orange-600 p-6"
+          >
+            <div
+              class="absolute -right-8 -top-10 h-48 w-48 rotate-45 rounded-[2.5rem] bg-white/10"
+            ></div>
+            <div
+              class="absolute right-16 top-7 h-24 w-24 rounded-full border-[12px] border-white/10"
+            ></div>
+            <span
+              class="relative rounded-full bg-white/20 px-3 py-1 text-xs font-semibold tracking-wide text-white backdrop-blur"
+              >INSPIRATION</span
+            >
+          </div>
+          <div class="p-7">
+            <p class="mb-4 text-sm text-slate-500">
+              4 min read <span class="px-1">·</span> June 2, 2025
+            </p>
+            <h2
+              class="text-xl font-bold tracking-tight group-hover:text-indigo-700"
+            >
+              Make room for focused work
+            </h2>
+            <p class="mt-3 leading-7 text-slate-600">
+              Simple ways to shape your workspace and routines around the work
+              that matters most.
+            </p>
+            <a
+              href="#"
+              class="mt-6 inline-flex items-center gap-2 font-semibold text-indigo-600 transition-all group-hover:gap-3"
+              >Get inspired <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Document</title>
+  </head>
+  <body>
+    <main class="min-h-screen bg-slate-50 px-4 py-12 text-slate-900 sm:px-6">
+      <section class="mx-auto max-w-3xl">
+        <p
+          class="text-sm font-semibold uppercase tracking-wide text-indigo-600"
+        >
+          Reusable components
+        </p>
+        <h1 class="mt-2 text-3xl font-bold tracking-tight">
+          Accessible dialogs
+        </h1>
+        <p class="mt-3 max-w-2xl text-slate-600">
+          Native modal dialogs provide an overlay, keep keyboard focus inside
+          while open, and return focus to the opener when dismissed.
+        </p>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-3">
+          <button
+            type="button"
+            data-open="confirm-dialog"
+            class="rounded-lg bg-indigo-600 px-4 py-3 font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          >
+            Delete item
+          </button>
+          <button
+            type="button"
+            data-open="form-dialog"
+            class="rounded-lg bg-indigo-600 px-4 py-3 font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          >
+            Open form
+          </button>
+          <button
+            type="button"
+            data-open="message-dialog"
+            class="rounded-lg bg-indigo-600 px-4 py-3 font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          >
+            Important message
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <dialog
+      id="confirm-dialog"
+      aria-labelledby="confirm-title"
+      aria-describedby="confirm-description"
+      class="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm"
+    >
+      <div class="p-6">
+        <h2 id="confirm-title" class="text-xl font-bold">Delete this item?</h2>
+        <p id="confirm-description" class="mt-2 text-slate-600">
+          This action cannot be undone. The item and its data will be
+          permanently removed.
+        </p>
+        <div class="mt-6 flex justify-end gap-3">
+          <button
+            type="button"
+            data-close
+            class="rounded-lg border border-slate-300 px-4 py-2 font-semibold hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            data-confirm-delete
+            class="rounded-lg bg-red-600 px-4 py-2 font-semibold text-white hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog
+      id="form-dialog"
+      aria-labelledby="form-title"
+      class="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm"
+    >
+      <form id="contact-form" class="p-6">
+        <h2 id="form-title" class="text-xl font-bold">Send a message</h2>
+        <p class="mt-2 text-slate-600">
+          Fields marked required must be completed.
+        </p>
+        <label for="contact-name" class="mt-5 block text-sm font-semibold"
+          >Name <span aria-hidden="true">*</span></label
+        >
+        <input
+          id="contact-name"
+          name="name"
+          autocomplete="name"
+          required
+          class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus-visible:outline-2 focus-visible:outline-indigo-600"
+        />
+        <label for="contact-message" class="mt-4 block text-sm font-semibold"
+          >Message <span aria-hidden="true">*</span></label
+        >
+        <textarea
+          id="contact-message"
+          name="message"
+          required
+          rows="3"
+          class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus-visible:outline-2 focus-visible:outline-indigo-600"
+        ></textarea>
+        <div class="mt-6 flex justify-end gap-3">
+          <button
+            type="button"
+            data-close
+            class="rounded-lg border border-slate-300 px-4 py-2 font-semibold hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          >
+            Send message
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog
+      id="message-dialog"
+      aria-labelledby="message-title"
+      aria-describedby="message-description"
+      class="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm"
+    >
+      <div class="p-6">
+        <div class="flex items-start gap-3">
+          <span
+            aria-hidden="true"
+            class="flex size-10 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xl text-amber-700"
+            >!</span
+          >
+          <div>
+            <h2 id="message-title" class="text-xl font-bold">
+              Scheduled maintenance
+            </h2>
+            <p id="message-description" class="mt-2 text-slate-600">
+              Service will be unavailable on Saturday from 02:00 to 03:00 UTC.
+              Please save your work before then.
+            </p>
+          </div>
+        </div>
+        <div class="mt-6 flex justify-end">
+          <button
+            type="button"
+            data-close
+            autofocus
+            class="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          >
+            Got it
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      const dialogs = [...document.querySelectorAll("dialog")];
+
+      document.querySelectorAll("[data-open]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const dialog = document.getElementById(button.dataset.open);
+          // Focus the safest/default action (or first form field) when each modal opens.
+          const initialFocus = dialog.querySelector(
+            "#contact-name, [data-close]"
+          );
+          dialog.showModal();
+          initialFocus?.focus();
+        });
+      });
+
+      document.querySelectorAll("[data-close]").forEach((button) => {
+        button.addEventListener("click", () =>
+          button.closest("dialog").close()
+        );
+      });
+
+      // Clicking the dimmed backdrop dismisses the modal; clicks inside do not.
+      dialogs.forEach((dialog) => {
+        dialog.addEventListener("click", (event) => {
+          if (event.target === dialog) dialog.close();
+        });
+      });
+
+      document
+        .querySelector("[data-confirm-delete]")
+        .addEventListener("click", () => {
+          document.getElementById("confirm-dialog").close();
+          // Replace this example with the application's delete action.
+          window.alert("Item deleted (example).");
+        });
+
+      document
+        .getElementById("contact-form")
+        .addEventListener("submit", (event) => {
+          event.preventDefault();
+          if (!event.currentTarget.reportValidity()) return;
+          document.getElementById("form-dialog").close();
+          window.alert("Message sent (example).");
+          event.currentTarget.reset();
+        });
+    </script>
+  </body>
+</html>
